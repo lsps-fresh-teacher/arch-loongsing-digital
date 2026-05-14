@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龍星匠境 | 建築之美數位典藏</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Montserrat:wght@300;600&display=swap');
+
+        :root {
+            --bg-deep: #0f1113;
+            --accent-gold: #c5a059;
+            --glass-white: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #e2e2e2;
+            font-family: 'Noto Serif TC', serif;
+            overflow-x: hidden;
+            cursor: none; /* Custom Cursor */
+        }
+
+        /* 全域雜訊效果 */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: .04;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        /* 自訂游標 */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* 垂直容器參考線 */
+        .v-lines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: space-around;
+            pointer-events: none; z-index: -1;
+            opacity: 0.05;
+        }
+        .v-line { width: 1px; height: 100%; background: #fff; }
+
+        /* 錯位捲動卡片容器 */
+        .stagger-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 10vh 5vw;
+        }
+
+        .building-card {
+            position: relative;
+            height: 600px;
+            background: var(--glass-white);
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            border-radius: 4px;
+            transition: all 0.5s ease;
+        }
+
+        .building-card:nth-child(even) { transform: translateY(100px); }
+
+        .card-img {
+            width: 100%; height: 70%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .building-card:hover .card-img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .card-info { padding: 20px; }
+
+        .number-decor {
+            position: absolute;
+            top: 10px; right: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 600;
+            opacity: 0.1;
+        }
+
+        /* 平滑滾動優化 */
+        section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative;}
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+    <div id="cursor"></div>
+    
+    <div class="v-lines">
+        <div class="v-line"></div>
+        <div class="v-line"></div>
+        <div class="v-line"></div>
+        <div class="v-line"></div>
+    </div>
+
+    <header class="h-screen flex flex-col justify-center px-10 relative overflow-hidden">
+        <div class="z-10">
+            <h1 class="text-7xl md:text-9xl font-bold leading-tight tracking-tighter" id="main-title">
+                龍星匠境<br><span class="text-outline text-transparent" style="-webkit-text-stroke: 1px #fff;">LOONG SING</span>
+            </h1>
+            <p class="mt-8 text-xl max-w-xl opacity-70 border-l-2 border-amber-600 pl-6">
+                結合客家五鳳樓與圓樓之美，在傳統與現代的交織中，感受每一塊磚、每一扇窗背後的文化溫度。
+            </p>
+            <div class="mt-12 flex items-center gap-6">
+                <a href="#explore" class="px-8 py-4 bg-white text-black font-bold uppercase tracking-widest hover:bg-amber-600 hover:text-white transition-colors duration-500">
+                    探索建築之美
+                </a>
+                <iconify-icon icon="solar:mouse-scroll-broken" class="text-3xl animate-bounce"></iconify-icon>
+            </div>
+        </div>
+        <div class="absolute right-0 top-0 w-1/2 h-full -z-10 opacity-30">
+            <img src="https://images.unsplash.com/photo-1590001158193-7901799847a1?q=80&w=2000" alt="Tradition" class="w-full h-full object-cover">
+        </div>
+    </header>
+
+    <section class="bg-[#1a1c1e] py-32 px-10" id="about">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-10 flex items-center gap-4">
+                    <span class="w-12 h-px bg-amber-600"></span> 創校精神
+                </h2>
+                <p class="text-lg leading-relaxed opacity-80 mb-6">
+                    民國 85 年，由黃崑鏜建築師精心設計。龍星國小是以「客家風華」作為建築靈魂的殿堂，結合了圓樓的圓融與五鳳樓的宏偉，與龍潭在地客庄文化遙相呼應。
+                </p>
+                <div class="grid grid-cols-2 gap-8 mt-10">
+                    <div class="p-6 bg-white/5 border border-white/10">
+                        <h3 class="text-amber-600 text-3xl font-bold mb-2">2.4 億</h3>
+                        <p class="text-sm opacity-60">建校總經費投資</p>
+                    </div>
+                    <div class="p-6 bg-white/5 border border-white/10">
+                        <h3 class="text-amber-600 text-3xl font-bold mb-2">1999</h3>
+                        <p class="text-sm opacity-60">正式完工招生</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1500" class="rounded-lg shadow-2xl" alt="Architecture">
+                <div class="absolute -bottom-10 -left-10 p-10 bg-amber-600 text-white max-w-xs">
+                    <p class="italic">「漫步廊道，月洞窗、八卦門、綠釉磚一一呈現。」</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20" id="explore">
+        <div class="px-10 mb-20">
+            <h2 class="text-6xl font-bold">建築語彙</h2>
+            <p class="opacity-50 mt-4 uppercase tracking-widest">Architectural Language</p>
+        </div>
+
+        <div class="stagger-container">
+            <div class="building-card" data-speed="1.1">
+                <span class="number-decor">01</span>
+                <img src="https://images.unsplash.com/photo-1590483734724-383b996131d7?w=800" class="card-img" alt="半月池">
+                <div class="card-info">
+                    <h3 class="text-2xl font-bold mb-2">半月池</h3>
+                    <p class="text-sm opacity-60 line-clamp-3">荷葉翻飛，一進校門便映入眼簾，象徵客家傳統建築中匯聚氣息的水系景觀。</p>
+                </div>
+            </div>
+
+            <div class="building-card" data-speed="0.9">
+                <span class="number-decor">02</span>
+                <img src="https://images.unsplash.com/photo-1621334633215-089725f00e99?w=800" class="card-img" alt="竹節窗">
+                <div class="card-info">
+                    <h3 class="text-2xl font-bold mb-2">竹節窗</h3>
+                    <p class="text-sm opacity-60 line-clamp-3">在斗子牆邊的窗語，細膩呈現竹之節氣，是客語建築中常見的裝飾細節。</p>
+                </div>
+            </div>
+
+            <div class="building-card" data-speed="1.2">
+                <span class="number-decor">03</span>
+                <img src="https://images.unsplash.com/photo-1596422846543-75c6fc18a5cf?w=800" class="card-img" alt="客家圓樓">
+                <div class="card-info">
+                    <h3 class="text-2xl font-bold mb-2">客家圓樓</h3>
+                    <p class="text-sm opacity-60 line-clamp-3">校舍主體之核心，環形佈局營造出強烈的向心力與人性關懷空間。</p>
+                </div>
+            </div>
+
+            <div class="building-card" data-speed="0.85">
+                <span class="number-decor">04</span>
+                <img src="https://images.unsplash.com/photo-1615800002234-23910c06159c?w=800" class="card-img" alt="唯吾知足">
+                <div class="card-info">
+                    <h3 class="text-2xl font-bold mb-2">唯吾知足</h3>
+                    <p class="text-sm opacity-60 line-clamp-3">中庭特有的古錢幣創意地磚，寓意教育中的精神富足與處世智慧。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/10 bg-black">
+        <div class="px-10 text-center">
+            <h2 class="text-3xl font-light mb-12">合作夥伴與推廣單位</h2>
+            <div class="flex flex-wrap justify-center gap-12 opacity-40 grayscale">
+                <iconify-icon icon="simple-icons:unesco" width="64"></iconify-icon>
+                <iconify-icon icon="simple-icons:googleearth" width="64"></iconify-icon>
+                <iconify-icon icon="simple-icons:archlinux" width="64"></iconify-icon>
+                <iconify-icon icon="simple-icons:nationalgeographic" width="64"></iconify-icon>
+            </div>
+            <p class="mt-20 opacity-30 text-xs">© 2026 龍星國小 | 建築之美數位存檔計劃. Designed for GitHub Showcase.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1
+            });
+        });
+
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Cards Staggered Animation
+        document.querySelectorAll('.building-card').forEach(card => {
+            const speed = card.getAttribute('data-speed');
+            gsap.to(card, {
+                y: (i, target) => -100 * speed,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+
+        // Title Animation
+        gsap.from("#main-title", {
+            duration: 1.5,
+            y: 100,
+            opacity: 0,
+            ease: "power4.out",
+            skewY: 7
+        });
+
+        // Magnetic Button Effect (Simulated for CTA)
+        const cta = document.querySelector('a[href="#explore"]');
+        cta.addEventListener('mousemove', (e) => {
+            const rect = cta.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(cta, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
+        });
+        cta.addEventListener('mouseleave', () => {
+            gsap.to(cta, { x: 0, y: 0, duration: 0.5 });
+        });
+    </script>
+</body>
+</html>
